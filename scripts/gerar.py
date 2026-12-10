@@ -108,18 +108,13 @@ def estrela(x, y, r, cor, atraso=0, classe="pisca"):
 
 
 def hero():
-    w, h = 1200, 440
+    """Buraco negro à esquerda, nome à direita: baixo, para não empurrar o resto para longe."""
+    w, h = 1200, 280
     rnd = random.Random(7)
-    pontos = "".join(f'<circle cx="{rnd.randint(20, 1180)}" cy="{rnd.randint(15, 425)}" r="{rnd.choice([.8, 1.1, 1.6])}" '
-                     f'fill="#f2eeff" opacity="{rnd.uniform(.15, .6):.2f}"/>' for _ in range(110))
+    pontos = "".join(f'<circle cx="{rnd.randint(20, 1180)}" cy="{rnd.randint(12, 268)}" r="{rnd.choice([.8, 1.1, 1.6])}" '
+                     f'fill="#f2eeff" opacity="{rnd.uniform(.15, .55):.2f}"/>' for _ in range(70))
     brilhos = "".join(estrela(x, y, r, c, i * .9) for i, (x, y, r, c) in enumerate([
-        (110, 130, 13, "#7df9ff"), (250, 270, 8, "#ff8ad8"), (905, 300, 9, "#fff3a6"), (1110, 330, 14, "#9dffcb"),
-        (800, 70, 10, "#b895ff"), (60, 330, 8, "#9dffcb"), (380, 60, 7, "#fff3a6"), (990, 395, 9, "#ff8ad8")]))
-    # meridianos igualmente espaçados no tempo, para o globo parecer girar
-    globo = "".join(f'<circle class="vira" style="animation-delay:-{i * 16 / 6:.2f}s" r="290" vector-effect="non-scaling-stroke"/>'
-                    for i in range(6))
-    globo += "".join(f'<ellipse cy="{y}" rx="{math.sqrt(290**2 - y**2):.0f}" ry="{math.sqrt(290**2 - y**2) * .12:.0f}"/>'
-                     for y in (-200, -105, 0, 105, 200))
+        (70, 60, 11, "#7df9ff"), (455, 230, 8, "#ff8ad8"), (1140, 50, 10, "#fff3a6"), (1150, 235, 9, "#9dffcb")]))
     anel = "M-270 0A270 88 0 1 0 270 0A270 88 0 1 0 -270 0ZM-186 -4A186 47 0 1 1 186 -4A186 47 0 1 1 -186 -4Z"
     pinta_anel = ('<g clip-path="url(#canel)"><rect x="-280" y="-100" width="560" height="200" fill="url(#metal)"/>'
                   '<g style="mix-blend-mode:color">' + corre(600, 200, 7, x=-300, y=-100) + "</g></g>"
@@ -127,49 +122,33 @@ def hero():
                   '<path d="M-186 -4A186 47 0 1 1 186 -4A186 47 0 1 1 -186 -4Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>'
                   '<path d="M-232 8A236 64 0 0 0 60 60" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>'
                   '<path d="M150 -50A236 66 0 0 1 236 -4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>')
-    tam = 100
-    tam *= 740 / largura("RIZU", NEGRO, 100, -2)
-    nome = letras("RIZU", NEGRO, 600, 402, tam, "m", -2)
-    # o contorno real manda na caixa do degradê, então o horizonte do cromo cai no meio da letra
+    cx = 815  # centro da coluna do texto
+    tam = 100 * 600 / largura("RIZU", NEGRO, 100, -2)
+    nome = letras("RIZU", NEGRO, cx, 178, tam, "m", -2)
+    sub = "sistemas web · integrações · apps · agentes de IA · infra"
+    sub_d = letras(sub, PIXEL, cx, 236, min(26, 640 / largura(sub, PIXEL, 1)), "m")
     defs = (grad("cromo", CROMO) + grad("metal", [(0, "#fff"), (25, "#bfb2f5"), (45, "#4a34a8"), (55, "#8a6cf0"), (75, "#fff"), (100, "#9d8be0")])
             + folha_defs(600)
             + f'<clipPath id="quadro"><rect width="{w}" height="{h}" rx="28"/></clipPath>'
-            + f'<clipPath id="cnome"><path d="{nome}"/></clipPath><clipPath id="canel"><path clip-rule="evenodd" d="{anel}"/></clipPath>'
+            + f'<clipPath id="cnome"><path d="{nome}"/></clipPath><clipPath id="csub"><path d="{sub_d}"/></clipPath>'
+            f'<clipPath id="canel"><path clip-rule="evenodd" d="{anel}"/></clipPath>'
             '<clipPath id="frente"><rect x="-400" y="0" width="800" height="200"/></clipPath>'
             '<radialGradient id="roxo"><stop stop-color="#7224fb" stop-opacity=".6"/><stop offset="1" stop-color="#7224fb" stop-opacity="0"/></radialGradient>'
-            '<radialGradient id="rosa"><stop stop-color="#ff8ad8" stop-opacity=".22"/><stop offset="1" stop-color="#ff8ad8" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="rosa"><stop stop-color="#ff8ad8" stop-opacity=".2"/><stop offset="1" stop-color="#ff8ad8" stop-opacity="0"/></radialGradient>'
             '<radialGradient id="buraco" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#030208"/><stop offset=".9" stop-color="#1d0a4d"/><stop offset="1" stop-color="#9b5cff"/></radialGradient>'
-            '<filter id="aura" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>')
+            '<filter id="aura" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>')
     corpo = (f'<g clip-path="url(#quadro)"><rect width="{w}" height="{h}" fill="{FUNDO}"/>'
-             '<ellipse cx="600" cy="200" rx="620" ry="300" fill="url(#roxo)"/><ellipse cx="1080" cy="80" rx="480" ry="330" fill="url(#rosa)"/>'
-             f'{pontos}<g transform="translate(600 190) rotate(-18) scale(.85)" fill="none" stroke="#9dffcb" stroke-opacity=".26" stroke-width="1.2">{globo}</g>{brilhos}'
-             f'<g transform="translate(600 142) rotate(-16) scale(.78)"><g class="boia">'
+             '<ellipse cx="260" cy="140" rx="420" ry="230" fill="url(#roxo)"/><ellipse cx="900" cy="60" rx="480" ry="260" fill="url(#rosa)"/>'
+             f'{pontos}{brilhos}'
+             f'<g transform="translate(250 140) rotate(-16) scale(.62)"><g class="boia">'
              f'<path d="{anel}" fill="#b06bff" fill-rule="evenodd" filter="url(#aura)" opacity=".9"/>'
              f'{pinta_anel}<circle r="122" fill="url(#buraco)" stroke="#d075ef" stroke-opacity=".6" stroke-width="1.5"/>'
              f'<g clip-path="url(#frente)">{pinta_anel}</g></g></g>'
-             f'<g transform="translate(1085 105) scale(.85)"><circle r="88" fill="{FUNDO}" fill-opacity=".55"/><g class="gira" style="animation-duration:22s"><path d="{em_circulo("CONTRA O GENÉRICO * SOB MEDIDA * INSURGE * ", PIXEL, 64, 23)}" fill="#f2eeff"/></g>'
-             + '<circle r="24" fill="#030208" stroke="#b895ff" stroke-width="3"/><ellipse rx="46" ry="10" transform="rotate(-18)" fill="none" stroke="#ff8ad8" stroke-width="4"/></g>'
              f'<path d="{nome}" fill="#7224fb" filter="url(#aura)" opacity=".9"/><path d="{nome}" fill="url(#cromo)"/>'
              f'<g clip-path="url(#cnome)" style="mix-blend-mode:color" opacity=".85">{corre(600, h, 9, larg=1200)}</g>'
+             f'<g clip-path="url(#csub)">{corre(600, h, 12, larg=1200)}</g>'
              '</g>')
-    svg("hero", w, h, "Rizu", defs, corpo)
-
-
-def faixa():
-    w, h = 1200, 60
-    itens = ["SISTEMAS WEB", "INTEGRAÇÕES", "APPS", "AGENTES DE IA", "INFRA", "REDES"]
-    x, d, est = 0, "", ""
-    for t in itens:
-        d += letras(t, DISPLAY, x, 9, 24)
-        x += largura(t, DISPLAY, 24) + 36
-        est += estrela(x, 0, 11, TINTA, classe="")
-        x += 36
-    bloco = f'<path d="{d}" fill="{TINTA}"/>{est}'
-    defs = folha_defs(1200) + f'<clipPath id="q"><rect width="{w}" height="{h}" rx="18"/></clipPath>'
-    copias = "".join(f'<g transform="translate({x * i:.1f} 0)">{bloco}</g>' for i in range(math.ceil(1300 / x) + 1))
-    corpo = (f'<g clip-path="url(#q)"><rect width="{w}" height="{h}" fill="url(#folha)"/>'
-             f'<g transform="translate(0 30)"><g style="--w:-{x:.1f}px;animation-duration:30s" class="corre">{copias}</g></g></g>')
-    svg("faixa", w, h, ", ".join(itens), defs, corpo)
+    svg("hero", w, h, "Rizu: " + sub, defs, corpo)
 
 
 def titulo(nome, txt):
@@ -208,19 +187,18 @@ PROJETOS = [
 
 
 def projeto(chave, nome, linha, onde, w=410, sufixo=""):
-    """Cartão baixo. A folga de 4 px nos lados é o espaço entre as colunas no README."""
-    h, x2, y2 = 98, w - 4, 97
+    """Cartão baixo, só nome e uma linha: o endereço já é o link. A folga de 4 px nos lados é o espaço entre as colunas."""
+    h = 72
     defs = (folha_defs(w) + grad("risco", [(0, "#7df9ff"), (45, "#b895ff"), (75, "#ff8ad8"), (100, "#fff3a6")], 1, 1)
             + grad("prata", PRATA)
             + '<radialGradient id="luz"><stop stop-color="#7224fb" stop-opacity=".6"/><stop offset="1" stop-color="#7224fb" stop-opacity="0"/></radialGradient>'
             f'<clipPath id="q"><rect x="4" y="1" width="{w - 8}" height="{h - 2}" rx="20"/></clipPath>')
     corpo = (f'<g clip-path="url(#q)">{corre(w, h, 10)}</g>'
              f'<rect x="5.5" y="2.5" width="{w - 11}" height="{h - 5}" rx="18.5" fill="#0d0920"/>'
-             f'<g clip-path="url(#q)"><circle cx="56" cy="49" r="85" fill="url(#luz)"/></g>'
-             f'<g transform="translate(56 49) scale(.44)">{EMBLEMAS[chave]}</g>'
-             f'<path d="{letras(nome, DISPLAY, 106, 38, 20)}" fill="url(#prata)"/>'
-             f'<path d="{letras(linha, TEXTO, 106, 60, 15)}" fill="#cfc8ee"/>'
-             f'<path d="{letras(onde, PIXEL, 106, 81, 14, esp=.3)}" fill="#7df9ff"/>')
+             f'<g clip-path="url(#q)"><circle cx="48" cy="36" r="64" fill="url(#luz)"/></g>'
+             f'<g transform="translate(48 36) scale(.34)">{EMBLEMAS[chave]}</g>'
+             f'<path d="{letras(nome, DISPLAY, 88, 32, 18)}" fill="url(#prata)"/>'
+             f'<path d="{letras(linha, TEXTO, 88, 54, 14)}" fill="#cfc8ee"/>')
     svg(f"projeto-{chave}{sufixo}", w, h, f"{nome}: {linha}", defs, corpo)
 
 
@@ -251,8 +229,6 @@ STACK = [
                          ("pfSense", "pfsense", "#8a9bff"), ("Fortinet", "fortinet", "#ee3124")]),
     ("Uso todo dia", [("CachyOS", "cachyos", "#00d1b2"), ("Niri", "niri", "#e88fd0"), ("Noctalia", "noctalia", ""),
                       ("Windows 11", "windows11", "#3fa9f5")]),
-    ("Já passei por", [("Debian", "debian", "#e0386e"), ("Arch", "archlinux", "#1793d1"), ("Ubuntu", "ubuntu", "#e95420"),
-                       ("Pop!_OS", "popos", "#48b9c7"), ("Kali", "kalilinux", "#5c9dff"), ("Manjaro", "manjaro", "#35bfa4")]),
 ]
 
 
@@ -265,43 +241,32 @@ def icone(arquivo, cor, x, y, lado):
 
 def stack():
     """Duas colunas de painéis; o último grupo ocupa a linha inteira."""
-    w, alt, vao, pw = 812, 106, 8, 402
+    w, alt, vao, pw = 812, 84, 8, 402
     itens = []
     for i, (grupo, nomes) in enumerate(STACK):
         ultimo = i == len(STACK) - 1
-        px, py, larg = (i % 2) * (pw + vao), (i // 2) * (alt + vao), w if ultimo else pw
+        px, py, larg = (i % 2) * (pw + vao), (i // 2) * (alt + vao), w if ultimo and len(STACK) % 2 else pw
         cor = FOLHA[i % 5]
         itens.append(f'<g transform="translate({px} {py})"><rect x="1" y="1" width="{larg - 2}" height="{alt - 2}" rx="18" fill="#0d0920" stroke="{cor}" stroke-opacity=".45" stroke-width="1.5"/>'
-                     f'<path d="{letras(grupo, DISPLAY, 20, 26, 13)}" fill="{cor}"/>')
+                     f'<path d="{letras(grupo, DISPLAY, 18, 23, 12)}" fill="{cor}"/>')
         passo = (larg - 24) / len(nomes)
         for j, (n, arq, c) in enumerate(nomes):
             cx = 12 + passo * (j + .5)
-            lado = 54 if arq in ("aruba", "glpi") else 32  # logos só de letras, baixos e largos
-            itens.append(icone(arq, c, cx - lado / 2, 59 - lado / 2, lado)
-                         + f'<path d="{letras(n, TEXTO, cx, 95, 13.5, "m")}" fill="#f2eeff"/>')
+            lado = 46 if arq in ("aruba", "glpi") else 26  # logos só de letras, baixos e largos
+            itens.append(icone(arq, c, cx - lado / 2, 47 - lado / 2, lado)
+                         + f'<path d="{letras(n, TEXTO, cx, 75, 12.5, "m")}" fill="#f2eeff"/>')
         itens.append("</g>")
     h = math.ceil(len(STACK) / 2) * (alt + vao) - vao
     svg("stack", w, h, "Ferramentas que eu uso", "", "".join(itens))
 
 
-def rodape():
-    w, h = 812, 76
-    d = letras("Insurgir é recusar o genérico.", DISPLAY, w / 2, 46, 22, "m")
-    svg("rodape", w, h, "Insurgir é recusar o genérico.", folha_defs(840) + f'<clipPath id="t"><path d="{d}"/></clipPath>',
-        f'<rect width="{w}" height="{h}" rx="20" fill="{FUNDO}"/><g clip-path="url(#t)">{corre(840, h, 10)}</g>'
-        + "".join(estrela(x, y, r, c, i) for i, (x, y, r, c) in enumerate([(60, 26, 8, "#7df9ff"), (752, 50, 9, "#ff8ad8")])))
-
-
 if __name__ == "__main__":
     hero()
-    faixa()
     titulo("titulo-projetos", "O que eu construo")
     titulo("titulo-stack", "Com o que eu trabalho")
-    titulo("titulo-commits", "Commits no horizonte")
     for p in PROJETOS:
         if p is not PROJETOS[0]:  # o primeiro usa a versão larga
             projeto(*p)
         projeto_celular(*p, w=410 if p is PROJETOS[0] else 205)
     projeto(*PROJETOS[0], w=820, sufixo="-largo")  # sete projetos: o primeiro fecha a grade
     stack()
-    rodape()

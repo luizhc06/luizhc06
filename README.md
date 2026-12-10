@@ -1,6 +1,5 @@
 <p align="center">
-<a href="https://rizu.insurge.space"><img src="assets/hero.svg" width="97%" alt="Rizu" /></a>
-<img src="assets/faixa.svg" width="97%" alt="Sistemas web, integrações, apps, agentes de IA, infra e redes" />
+<a href="https://rizu.insurge.space"><img src="assets/hero.svg" width="97%" alt="Rizu: sistemas web, integrações, apps, agentes de IA e infra" /></a>
 </p>
 
 <h3 align="center"><img src="assets/titulo-projetos.svg" width="230" alt="O que eu construo" /></h3>
@@ -14,9 +13,7 @@
 
 <h3 align="center"><img src="assets/titulo-stack.svg" width="230" alt="Com o que eu trabalho" /></h3>
 
-<p align="center"><img src="assets/stack.svg" width="97%" alt="Desenvolvimento e gestão: Visual Studio, GitHub, Obsidian, Workspace; Monitoramento e redes: Zabbix, Grafana, UniFi, Aruba; Infra e virtualização: OMV, VirtualBox, Proxmox; Telefonia e helpdesk: Issabel, Asterisk, MicroSIP, GLPI; Segurança e VPN: OpenVPN, Bitdefender, pfSense, Fortinet; Uso todo dia: CachyOS, Niri, Noctalia, Windows 11; Já passei por: Debian, Arch, Ubuntu, Pop!_OS, Kali, Manjaro" /></p>
-
-<h3 align="center"><img src="assets/titulo-commits.svg" width="230" alt="Commits no horizonte" /></h3>
+<p align="center"><img src="assets/stack.svg" width="97%" alt="Desenvolvimento e gestão: Visual Studio, GitHub, Obsidian, Workspace; Monitoramento e redes: Zabbix, Grafana, UniFi, Aruba; Infra e virtualização: OMV, VirtualBox, Proxmox; Telefonia e helpdesk: Issabel, Asterisk, MicroSIP, GLPI; Segurança e VPN: OpenVPN, Bitdefender, pfSense, Fortinet; Uso todo dia: CachyOS, Niri, Noctalia, Windows 11" /></p>
 
 <p align="center">
 <picture>
@@ -24,5 +21,3 @@
   <img src="https://raw.githubusercontent.com/luizhc06/luizhc06/output/github-contribution-grid-snake.svg" width="97%" alt="Cobrinha comendo o gráfico de contribuições" />
 </picture>
 </p>
-
-<p align="center"><a href="https://insurge.space"><img src="assets/rodape.svg" width="97%" alt="Insurgir é recusar o genérico. Conheça a Insurge." /></a></p>
