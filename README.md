@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://rizu.insurge.space"><img src="assets/hero.svg" width="97%" alt="Rizu: sistemas web, integrações, apps, agentes de IA e infra" /></a>
+<a href="https://rizu.insurge.space"><img src="assets/hero.svg" width="97%" alt="Rizu, dev full stack: web, apps, integrações e agentes de IA" /></a>
 </p>
 
 <h3 align="center"><img src="assets/titulo-projetos.svg" width="97%" alt="ls projetos/" /></h3>
