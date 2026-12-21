@@ -137,10 +137,12 @@ def hero():
     ny = 58
     corpo = quadros + camadas(nome, 520, ny, tam, alt, [BRANCO, BRANCO, CLARO, CINZA])
     base = ny + len(nome) * alt + 30
-    sub = "sistemas web · integrações · apps · agentes de IA · infra"
-    corpo += linha("~$", 520, base, 16, VIOLETA) + linha(sub, 520 + 3 * 16 * CW, base, 16, CLARO)
-    corpo += f'<rect class="cursor" x="{520 + (len(sub) + 4) * 16 * CW:.1f}" y="{base - 13}" width="9" height="16" fill="{VIOLETA}"/>'
-    svg("hero", w, h, "Rizu: " + sub, corpo)
+    cargo, sub = "dev full stack", " · web · apps · integrações · agentes de IA"
+    x = 520 + 3 * 16 * CW
+    corpo += linha("~$", 520, base, 16, VIOLETA) + linha(cargo, x, base, 16, BRANCO)
+    corpo += linha(sub, x + len(cargo) * 16 * CW, base, 16, CINZA)
+    corpo += f'<rect class="cursor" x="{x + (len(cargo + sub) + 1) * 16 * CW:.1f}" y="{base - 13}" width="9" height="16" fill="{VIOLETA}"/>'
+    svg("hero", w, h, f"Rizu, {cargo}: web, apps, integrações e agentes de IA", corpo)
 
 
 def titulo(nome, comando):
